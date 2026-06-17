@@ -1,0 +1,601 @@
+﻿@model RhProject1.Models.OffreEmploi
+
+@{
+    ViewData["Title"] = "Détails de l'offre";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm border-0">
+                <!-- En-tête -->
+                <div class="profile-header" style="background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);">
+                    <div class="container py-4">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <h2 class="text-white mb-1">@Model.Titre</h2>
+                                <p class="text-white-50 mb-2">
+                                    <i class="fas fa-map-marker-alt me-2"></i>@Model.Lieu
+                                    <span class="mx-2">•</span>
+                                    <i class="fas fa-file-contract me-2"></i>@Model.TypeContrat
+                                </p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-white text-primary">
+@if (Model.Salaire.HasValue) { <i class="fas fa-euro-sign me-1"></i>@Model.Salaire }
+                                    </span>
+                                    <span class="badge bg-white text-primary">
+                                        <i class="fas fa-graduation-cap me-1"></i>@Model.NiveauEtude
+                                    </span>
+                                    <span class="badge bg-white text-primary">
+                                      <i class="fas fa-briefcase me-1"></i>@Model.Experience
+                                    </span>
+                                    @if (Model.EstActive)
+                                    {
+                                        <span class="badge bg-success bg-opacity-25 text-white">
+                                            <i class="fas fa-circle me-1" style="font-size: 8px;"></i> Offre active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary bg-opacity-25 text-white">
+                                            <i class="fas fa-circle me-1" style="font-size: 8px;"></i> Offre expirée
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Colonne de gauche - Détails -->
+                        <div class="col-lg-8">
+                            <div class="mb-5">
+                                <h5 class="section-title mb-4">
+                                    <i class="fas fa-align-left me-2 text-primary"></i>Description du poste
+                                </h5>
+                                <div class="p-3 bg-light rounded">
+                                    @Html.Raw(Model.Description.Replace("\n", "<br />"))
+                                </div>
+                            </div>
+
+                            <div class="mb-5">
+                                <h5 class="section-title mb-4">
+                                    <i class="fas fa-tasks me-2 text-primary"></i>Compétences requises
+                                </h5>
+                                <div class="p-3 bg-light rounded">
+                                    @if (!string.IsNullOrEmpty(Model.Experience))
+                                    {
+                                        <p><strong>Expérience:</strong> @Model.Experience</p>
+                                    }
+                                    @if (!string.IsNullOrEmpty(Model.NiveauEtude))
+                                    {
+                                        <p><strong>Niveau d'études:</strong> @Model.NiveauEtude</p>
+                                    }
+                                    @if (!string.IsNullOrEmpty(Model.Secteur))
+                                    {
+                                        <p><strong>Secteur:</strong> @Model.Secteur</p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Colonne de droite - Actions -->
+                        <div class="col-lg-4">
+                            <div class="card border-0 shadow-sm mb-4">
+                                <div class="card-body">
+                                    <h5 class="section-title mb-4">
+                                        <i class="fas fa-info-circle me-2 text-primary"></i>Détails
+                                    </h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-calendar-alt text-muted me-3" style="width: 20px;"></i>
+                                                <div>
+                                                    <p class="mb-0 small text-muted">Date de publication</p>
+                                                    <p class="mb-0">@Model.DatePublication.ToString("dd/MM/yyyy")</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        @if (!string.IsNullOrEmpty(Model.TypeContrat))
+                                        {
+                                            <li class="mb-3">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-file-contract text-muted me-3" style="width: 20px;"></i>
+                                                    <div>
+                                                        <p class="mb-0 small text-muted">Type de contrat</p>
+                                                        <p class="mb-0">@Model.TypeContrat</p>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        }
+@if (Model.Salaire.HasValue)
+                                        {
+                                            <li class="mb-3">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-euro-sign text-muted me-3" style="width: 20px;"></i>
+                                                    <div>
+                                                        <p class="mb-0 small text-muted">Salaire</p>
+                                                        <p class="mb-0">@Model.Salaire</p>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        }
+                                    </ul>
+                                    
+                                    <div class="d-grid gap-2 mt-4">
+                                        @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                                        {
+                                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                                            <i class="fas fa-edit me-2"></i>Modifier l'offre
+                                            </a>
+                                        }
+                                        <a asp-action="Index" class="btn btn-outline-secondary">
+                                            <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .profile-header {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #4e73df, #224abe);
+            border-radius: 3px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 0.75rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .card-header {
+            background-color: #fff;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 1.25rem 1.5rem;
+        }
+        
+        .card-body {
+            padding: 2rem;
+        }
+        
+        .btn {
+            font-weight: 500;
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .list-unstyled li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .list-unstyled li:last-child {
+            border-bottom: none;
+        }
+        
+        .badge {
+            font-weight: 500;
+            padding: 0.35em 0.65em;
+            border-radius: 0.5rem;
+        }
+        
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+        
+        .text-muted {
+            color: #6c757d !important;
+        }
+        
+        .text-primary {
+            color: #4361ee !important;
+        }
+        
+        .text-white-50 {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+        
+        .bg-white {
+            background-color: #fff !important;
+        }
+        
+        .bg-opacity-25 {
+            opacity: 0.25;
+        }
+        
+        .rounded {
+            border-radius: 0.5rem !important;
+        }
+        
+        .shadow-sm {
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+        }
+        
+        .shadow {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .border-0 {
+            border: 0 !important;
+        }
+        
+        .border-start {
+            border-left: 1px solid #e9ecef !important;
+        }
+        
+        .mb-0 {
+            margin-bottom: 0 !important;
+        }
+        
+        .mb-1 {
+            margin-bottom: 0.25rem !important;
+        }
+        
+        .mb-2 {
+            margin-bottom: 0.5rem !important;
+        }
+        
+        .mb-3 {
+            margin-bottom: 1rem !important;
+        }
+        
+        .mb-4 {
+            margin-bottom: 1.5rem !important;
+        }
+        
+        .mb-5 {
+            margin-bottom: 3rem !important;
+        }
+        
+        .me-1 {
+            margin-right: 0.25rem !important;
+        }
+        
+        .me-2 {
+            margin-right: 0.5rem !important;
+        }
+        
+        .me-3 {
+            margin-right: 1rem !important;
+        }
+        
+        .ms-2 {
+            margin-left: 0.5rem !important;
+        }
+        
+        .mt-4 {
+            margin-top: 1.5rem !important;
+        }
+        
+        .p-3 {
+            padding: 1rem !important;
+        }
+        
+        .py-4 {
+            padding-top: 1.5rem !important;
+            padding-bottom: 1.5rem !important;
+        }
+        
+        .px-4 {
+            padding-left: 1.5rem !important;
+            padding-right: 1.5rem !important;
+        }
+        
+        .small {
+            font-size: 0.875em !important;
+        }
+        
+        .h3 {
+            font-size: 1.75rem;
+        }
+        
+        .h5 {
+            font-size: 1.25rem;
+        }
+        
+        .h6 {
+            font-size: 1rem;
+        }
+        
+        .font-weight-bold {
+            font-weight: 700 !important;
+        }
+        
+        .d-flex {
+            display: flex !important;
+        }
+        
+        .align-items-center {
+            align-items: center !important;
+        }
+        
+        .justify-content-between {
+            justify-content: space-between !important;
+        }
+        
+        .flex-column {
+            flex-direction: column !important;
+        }
+        
+        .gap-2 {
+            gap: 0.5rem !important;
+        }
+        
+        .d-grid {
+            display: grid !important;
+        }
+        
+        .list-unstyled {
+            padding-left: 0;
+            list-style: none;
+        }
+        
+        .text-center {
+            text-align: center !important;
+        }
+        
+        .text-white {
+            color: #fff !important;
+        }
+        
+        .bg-primary {
+            background-color: #4361ee !important;
+        }
+        
+        .bg-success {
+            background-color: #28a745 !important;
+        }
+        
+        .bg-secondary {
+            background-color: #6c757d !important;
+        }
+        
+        .btn-outline-secondary {
+            color: #6c757d;
+            border-color: #dee2e6;
+        }
+        
+        .btn-outline-secondary:hover {
+            background-color: #f8f9fa;
+            border-color: #dee2e6;
+        }
+        
+        .btn-outline-danger {
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+        
+        .btn-outline-danger:hover {
+            color: #fff;
+            background-color: #dc3545;
+            border-color: #dc3545;
+        }
+        
+        .btn-outline-primary {
+            color: #4361ee;
+            border-color: #4361ee;
+        }
+        
+        .btn-outline-primary:hover {
+            color: #fff;
+            background-color: #4361ee;
+            border-color: #4361ee;
+        }
+        
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+            border-radius: 0.25rem;
+        }
+        
+        .table {
+            width: 100%;
+            margin-bottom: 1rem;
+            color: #212529;
+        }
+        
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            vertical-align: top;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        .table thead th {
+            vertical-align: bottom;
+            border-bottom: 2px solid #dee2e6;
+            background-color: #f8f9fa;
+        }
+        
+        .table-hover tbody tr:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+        
+        .table-responsive {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .table-light {
+            background-color: #f8f9fa;
+        }
+        
+        .table-light th,
+        .table-light td {
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+        
+        @@media (min-width: 576px) {
+            .container {
+                max-width: 540px;
+            }
+        }
+        
+        @@media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+            }
+        }
+        
+        @@media (min-width: 992px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+        
+        @@media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+        
+        .container-fluid {
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-right: -15px;
+            margin-left: -15px;
+        }
+        
+        .col-lg-4,
+        .col-lg-8,
+        .col-lg-10,
+        .col-12 {
+            position: relative;
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+        
+        @@media (min-width: 992px) {
+            .col-lg-4 {
+                flex: 0 0 33.333333%;
+                max-width: 33.333333%;
+            }
+            
+            .col-lg-8 {
+                flex: 0 0 66.666667%;
+                max-width: 66.666667%;
+            }
+            
+            .col-lg-10 {
+                flex: 0 0 83.333333%;
+                max-width: 83.333333%;
+            }
+        }
+        
+        .justify-content-center {
+            justify-content: center !important;
+        }
+        
+        .position-relative {
+            position: relative !important;
+        }
+        
+        .w-100 {
+            width: 100% !important;
+        }
+        
+        .h-100 {
+            height: 100% !important;
+        }
+        
+        .m-0 {
+            margin: 0 !important;
+        }
+        
+        .p-0 {
+            padding: 0 !important;
+        }
+        
+        .text-uppercase {
+            text-transform: uppercase !important;
+        }
+        
+        .text-truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .visible {
+            visibility: visible !important;
+        }
+        
+        .invisible {
+            visibility: hidden !important;
+        }
+        
+        @@media print {
+            .d-print-none {
+                display: none !important;
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        // Scripts si nécessaires
+    </script>
+}

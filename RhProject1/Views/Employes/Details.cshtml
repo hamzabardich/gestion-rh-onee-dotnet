@@ -1,0 +1,271 @@
+﻿@model RhProject1.Models.Employe
+
+@{
+    ViewData["Title"] = "Détails de l'employé";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-sm">
+                <!-- En-tête du profil -->
+                <div class="profile-header" style="background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);">
+                    <div class="container py-4">
+                        <div class="row align-items-center">
+                            <div class="col-auto">
+                                <div class="avatar avatar-xxl bg-white rounded-circle d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                                    <span class="display-4 text-primary fw-bold">@Model.Prenom[0]@Model.Nom[0]</span>
+                                </div>
+                            </div>
+                            <div class="col ms-4 text-white">
+                                <h2 class="mb-1">@Model.Prenom @Model.Nom</h2>
+                                <p class="lead mb-2">@Model.Poste</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-white text-primary">
+                                        <i class="bi bi-building me-1"></i> @Model.Departement
+                                    </span>
+                                    @if (Model.EstActif)
+                                    {
+                                        <span class="badge bg-success bg-opacity-25 text-white">
+                                            <i class="bi bi-check-circle me-1"></i> Actif
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary bg-opacity-25 text-white">
+                                            <i class="bi bi-x-circle me-1"></i> Inactif
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Colonne de gauche - Informations personnelles -->
+                        <div class="col-lg-8">
+                            <div class="mb-5">
+                                <h5 class="section-title mb-4">
+                                    <i class="bi bi-person-lines-fill me-2 text-primary"></i>Informations personnelles
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="p-3 bg-light rounded h-100">
+                                            <h6 class="text-muted small mb-2">Email</h6>
+                                            <p class="mb-0">
+                                                <a href="mailto:@Model.Email" class="text-decoration-none">
+                                                    <i class="bi bi-envelope me-2 text-primary"></i>@Model.Email
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(Model.Telephone))
+                                    {
+                                        <div class="col-md-6">
+                                            <div class="p-3 bg-light rounded h-100">
+                                                <h6 class="text-muted small mb-2">Téléphone</h6>
+                                                <p class="mb-0">
+                                                    <a href="tel:@Model.Telephone" class="text-decoration-none">
+                                                        <i class="bi bi-telephone me-2 text-primary"></i>@Model.Telephone
+                                                    </a>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    }
+                                    <div class="col-md-6">
+                                        <div class="p-3 bg-light rounded h-100">
+                                            <h6 class="text-muted small mb-2">Date d'embauche</h6>
+                                            <p class="mb-0">
+                                                <i class="bi bi-calendar3 me-2 text-primary"></i>@Model.DateEmbauche.ToString("dd/MM/yyyy")
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="p-3 bg-light rounded h-100">
+                                            <h6 class="text-muted small mb-2">Statut</h6>
+                                            <p class="mb-0">
+                                                @if (Model.EstActif)
+                                                {
+                                                    <span class="badge bg-success bg-opacity-10 text-success">
+                                                        <i class="bi bi-check-circle-fill me-1"></i> Actif
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary bg-opacity-10 text-secondary">
+                                                        <i class="bi bi-x-circle-fill me-1"></i> Inactif
+                                                    </span>
+                                                }
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Adresse -->
+                            @if (!string.IsNullOrEmpty(Model.Adresse) || !string.IsNullOrEmpty(Model.Ville) || !string.IsNullOrEmpty(Model.Pays))
+                            {
+                                <div class="mb-5">
+                                    <h5 class="section-title mb-4">
+                                        <i class="bi bi-geo-alt-fill me-2 text-primary"></i>Adresse
+                                    </h5>
+                                    <div class="p-3 bg-light rounded">
+                                        <address class="mb-0">
+                                            @if (!string.IsNullOrEmpty(Model.Adresse))
+                                            {
+                                                @Model.Adresse<br />
+                                            }
+                                            @if (!string.IsNullOrEmpty(Model.Ville))
+                                            {
+                                                @Model.Ville
+                                            }
+                                            @if (!string.IsNullOrEmpty(Model.Pays) && !string.IsNullOrEmpty(Model.Ville))
+                                            {
+                                                <text>, </text>
+                                            }
+                                            @if (!string.IsNullOrEmpty(Model.Pays))
+                                            {
+                                                @Model.Pays
+                                            }
+                                        </address>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Colonne de droite - Actions rapides -->
+                        <div class="col-lg-4">
+                            <div class="card border-0 shadow-sm mb-4">
+                                <div class="card-body">
+                                    <h5 class="section-title mb-4">
+                                        <i class="bi bi-lightning-charge-fill me-2 text-primary"></i>Actions rapides
+                                    </h5>
+                                    <div class="d-grid gap-2">
+                                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                                            <i class="bi bi-pencil-square me-2"></i>Modifier le profil
+                                        </a>
+                                        <a href="#" class="btn btn-outline-primary">
+                                            <i class="bi bi-envelope me-2"></i>Envoyer un message
+                                        </a>
+                                        <a asp-action="Index" class="btn btn-outline-secondary">
+                                            <i class="bi bi-arrow-left me-2"></i>Retour à la liste
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="section-title mb-4">
+                                        <i class="bi bi-info-circle-fill me-2 text-primary"></i>Informations complémentaires
+                                    </h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-building text-muted me-3" style="width: 20px;"></i>
+                                                <div>
+                                                    <p class="mb-0 small text-muted">Département</p>
+                                                    <p class="mb-0">@Model.Departement</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-briefcase text-muted me-3" style="width: 20px;"></i>
+                                                <div>
+                                                    <p class="mb-0 small text-muted">Poste</p>
+                                                    <p class="mb-0">@Model.Poste</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-calendar3 text-muted me-3" style="width: 20px;"></i>
+                                                <div>
+                                                    <p class="mb-0 small text-muted">Membre depuis</p>
+                                                    <p class="mb-0">@Model.DateEmbauche.ToString("MMMM yyyy")</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .profile-header {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem 0.5rem 0 0;
+            margin-bottom: 2rem;
+        }
+        
+        .avatar-xxl {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #4361ee, #224abe);
+            border-radius: 3px;
+        }
+        
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 0.75rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            font-weight: 500;
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+        }
+        
+        .badge {
+            font-weight: 500;
+            padding: 0.35em 0.65em;
+            border-radius: 0.5rem;
+        }
+    </style>
+}

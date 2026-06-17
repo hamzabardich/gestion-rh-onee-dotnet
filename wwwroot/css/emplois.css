@@ -1,0 +1,75 @@
+:root {
+    --onee-blue: #005baa;
+    --onee-green: #009e60;
+    --onee-grey: #f5f6fa;
+}
+
+body {
+    background-color: var(--onee-grey);
+}
+
+.emplois-title {
+    color: var(--onee-blue);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.emploi-card {
+    border-radius: 1rem;
+    border: none;
+    background: #fff;
+    transition: box-shadow 0.2s;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+}
+
+.emploi-card:hover {
+    box-shadow: 0 0.5rem 1.5rem rgba(0,91,170,0.15);
+}
+
+.emploi-description {
+    min-height: 70px;
+    color: #333;
+}
+
+.card-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.card-subtitle {
+    font-size: 1rem;
+}
+
+.badge.bg-success {
+    background-color: var(--onee-green) !important;
+}
+
+.badge.bg-secondary {
+    background-color: #adb5bd !important;
+}
+
+.btn-primary {
+    background-color: var(--onee-blue);
+    border-color: var(--onee-blue);
+}
+
+.btn-outline-primary {
+    color: var(--onee-blue);
+    border-color: var(--onee-blue);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--onee-blue);
+    color: #fff;
+}
+
+@media (max-width: 767px) {
+    .emplois-title {
+        font-size: 1.5rem;
+    }
+    .emploi-card {
+        min-height: 350px;
+    }
+}

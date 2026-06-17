@@ -1,0 +1,128 @@
+﻿@model IEnumerable<RhProject1.Models.Employe>
+
+@{
+    ViewData["Title"] = "Gestion des Employés";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0 text-primary">Gestion des Employés</h1>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-person-plus"></i> Nouvel Employé
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-header bg-white border-0 pt-3">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar avatar-xl bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                                <span class="fs-4 text-primary fw-bold">@item.Prenom[0]@item.Nom[0]</span>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">@item.Prenom @item.Nom</h5>
+                                <span class="text-muted small">@item.Poste</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body pt-0">
+                        <ul class="list-unstyled mb-3">
+                            <li class="mb-2">
+                                <i class="bi bi-envelope me-2 text-primary"></i>
+                                <a href="mailto:@item.Email" class="text-decoration-none text-dark">@item.Email</a>
+                            </li>
+                            @if (!string.IsNullOrEmpty(item.Telephone))
+                            {
+                                <li class="mb-2">
+                                    <i class="bi bi-telephone me-2 text-primary"></i>
+                                    <a href="tel:@item.Telephone" class="text-decoration-none text-dark">@item.Telephone</a>
+                                </li>
+                            }
+                            <li class="mb-2">
+                                <i class="bi bi-building me-2 text-primary"></i>
+                                @item.Departement
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-calendar3 me-2 text-primary"></i>
+                                Embauché le @item.DateEmbauche.ToString("dd/MM/yyyy")
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-geo-alt me-2 text-primary"></i>
+                                @item.Ville, @item.Pays
+                            </li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                            @if (item.EstActif)
+                            {
+                                <span class="badge bg-success bg-opacity-10 text-success">
+                                    <i class="bi bi-check-circle-fill me-1"></i> Actif
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary bg-opacity-10 text-secondary">
+                                    <i class="bi bi-x-circle-fill me-1"></i> Inactif
+                                </span>
+                            }
+                            
+                            <div class="btn-group">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" title="Détails">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" title="Modifier">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" title="Supprimer">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .avatar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-group .btn {
+            padding: 0.25rem 0.5rem;
+        }
+        
+        .list-unstyled li {
+            padding: 0.25rem 0;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        // Active les tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+    </script>
+}
